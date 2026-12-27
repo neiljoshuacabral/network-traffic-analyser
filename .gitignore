@@ -1,0 +1,29 @@
+# Packet captures: may contain private traffic
+*.pcap
+*.pcap.*
+*.pcapng
+*.pcapng.*
+*.cap
+captures/
+
+# Analyser output: may contain addresses from real traffic
+output/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

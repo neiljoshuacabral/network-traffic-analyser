@@ -1,0 +1,32 @@
+# Network Traffic Analyser
+
+A Python command-line tool for reading network traffic and showing what is happening in it. I'm building it to learn how network protocols and traffic monitoring work, as part of a home security lab.
+
+**Status:** project setup only. There is no working analyser yet.
+
+## Roadmap
+
+- [x] Project setup
+- [ ] Read a saved capture file and list its packets
+- [ ] Identify protocols such as TCP, UDP and DNS
+- [ ] Summarise top talkers, ports and data volumes
+- [ ] Capture live traffic
+- [ ] Filter results and export to CSV or JSON
+- [ ] Flag unusual patterns, such as one machine contacting many ports
+
+## Setup
+
+Developed for Ubuntu 24.04 with Python 3.
+
+```bash
+sudo apt install python3-venv
+git clone https://github.com/neiljoshuacabral/network-traffic-analyser.git
+cd network-traffic-analyser
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Responsible use
+
+Only capture traffic on networks you own or have permission to monitor. Capture files can contain private data, so this repository ignores them.
