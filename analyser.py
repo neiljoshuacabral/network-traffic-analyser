@@ -23,7 +23,7 @@ def protocol(packet):
 
 
 def describe(packet):
-    """Return one line with the packet's time, source, destination, protocol and size."""
+    """Return one line with the packet's time, source, destination, protocol, ports and size."""
     time = datetime.fromtimestamp(float(packet.time))
     size = len(packet)
 
@@ -34,7 +34,14 @@ def describe(packet):
     else:
         source, destination = "-", "-"
 
-    return f"{time} {source} -> {destination} {protocol(packet)} {size} bytes"
+    if TCP in packet:
+        ports = f"{packet[TCP].sport} -> {packet[TCP].dport}"
+    elif UDP in packet:
+        ports = f"{packet[UDP].sport} -> {packet[UDP].dport}"
+    else:
+        ports = "-"
+
+    return f"{time} {source} -> {destination} {protocol(packet)} {ports} {size} bytes"
 
 
 def main():
