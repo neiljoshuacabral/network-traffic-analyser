@@ -4,11 +4,26 @@ import argparse
 import sys
 from datetime import datetime
 
-from scapy.all import IP, IPv6, PcapReader
+from scapy.all import ARP, DNS, ICMP, IP, TCP, UDP, IPv6, PcapReader
+
+
+def protocol(packet):
+    """Return the name of the most specific protocol we recognise."""
+    if DNS in packet:
+        return "DNS"
+    if TCP in packet:
+        return "TCP"
+    if UDP in packet:
+        return "UDP"
+    if ICMP in packet:
+        return "ICMP"
+    if ARP in packet:
+        return "ARP"
+    return "Other"
 
 
 def describe(packet):
-    """Return one line with the packet's time, source, destination and size."""
+    """Return one line with the packet's time, source, destination, protocol and size."""
     time = datetime.fromtimestamp(float(packet.time))
     size = len(packet)
 
@@ -19,7 +34,7 @@ def describe(packet):
     else:
         source, destination = "-", "-"
 
-    return f"{time} {source} -> {destination} {size} bytes"
+    return f"{time} {source} -> {destination} {protocol(packet)} {size} bytes"
 
 
 def main():

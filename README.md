@@ -2,7 +2,7 @@
 
 A Python command-line tool for reading network traffic and showing what is happening in it. I'm building it to learn how network protocols and traffic monitoring work, as part of a home security lab.
 
-**Status:** early development. It can list the packets in a saved capture file.
+**Status:** early development. It can list the packets in a saved capture file and label common protocols.
 
 ## Roadmap
 
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 python analyser.py path/to/capture.pcap
 ```
 
-Each line shows the packet number, time, source, destination and size. Addresses appear as `-` for packets without an IP layer, such as ARP.
+Each line shows the packet number, time, source, destination, protocol and size. Addresses appear as `-` for packets without an IP layer, such as ARP.
 
 ## Responsible use
 
