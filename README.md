@@ -2,12 +2,12 @@
 
 A Python command-line tool for reading network traffic and showing what is happening in it. I'm building it to learn how network protocols and traffic monitoring work, as part of a home security lab.
 
-**Status:** project setup only. There is no working analyser yet.
+**Status:** early development. It can list the packets in a saved capture file.
 
 ## Roadmap
 
 - [x] Project setup
-- [ ] Read a saved capture file and list its packets
+- [x] Read a saved capture file and list its packets
 - [ ] Identify protocols such as TCP, UDP and DNS
 - [ ] Summarise top talkers, ports and data volumes
 - [ ] Capture live traffic
@@ -26,6 +26,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Usage
+
+```bash
+python analyser.py path/to/capture.pcap
+```
+
+Each line shows the packet number, time, source, destination and size. Addresses appear as `-` for packets without an IP layer, such as ARP.
 
 ## Responsible use
 
